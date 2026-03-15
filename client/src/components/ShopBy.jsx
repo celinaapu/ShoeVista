@@ -8,29 +8,61 @@ const ShopBy = ({ filter, title }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let isMounted = true;
-    const fetchData = async () => {
-      try {
-        const res = await axios.get(
-          `${import.meta.env.VITE_BASE_URL}/api/filter/${filter}`
-        );
-        if (isMounted) {
-          setProducts(res.data);
-          setLoading(false);
-        }
-      } catch (err) {
-        if (isMounted) {
-          console.error(`Error while fetching products: ${err.message}`);
-          setError(err);
-          setLoading(false);
-        }
-      }
-    };
-    fetchData();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+    if (filter === "bestSellers") {
+      setProducts([
+        {
+          img: "/GenInfo/adidas.jpg",
+          brand: "Adidas",
+          to: "/search/adidas",
+          title: "Adidas",
+          sellPrice: 2999,
+          mrp: 10999,
+          discount: 38,
+          category: "men",
+          rating: 4.5,
+        },
+        {
+          img: "/GenInfo/nike.png",
+          brand: "Nike",
+          to: "/search/nike",
+          title: "Nike",
+          sellPrice: 4999,
+          mrp: 12999,
+          discount: 61,
+          category: "women",
+          rating: 4.7,
+        },
+        {
+          img: "/GenInfo/skechers.jpg",
+          brand: "Skechers",
+          to: "/search/skechers",
+          title: "Skechers",
+          sellPrice: 4999,
+          mrp: 12999,
+          discount: 61,
+          category: "women",
+          rating: 4.7,
+        },
+        {
+          img: "/GenInfo/puma.jpg",
+          brand: "Puma",
+          to: "/search/puma",
+          title: "Puma",
+          sellPrice: 3999,
+          mrp: 9999,
+          discount: 60,
+          category: "men",
+          rating: 4.3,
+        },
+      ]);
+      setLoading(false);
+      setError(null);
+    } else {
+      setProducts([]);
+      setLoading(false);
+      setError(null);
+    }
+  }, [filter]);
 
   return (
     <>
